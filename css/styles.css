@@ -844,6 +844,15 @@ body.font-xl { --scale: 1.24; }
   margin-right: 4px;
 }
 
+.sync-val {
+  min-width: 38px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
 .seg-chip {
   height: 34px;
   padding: 0 11px;

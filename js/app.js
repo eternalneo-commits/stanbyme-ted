@@ -23,6 +23,7 @@
     shadowPaused: false,
     shadowTimer: null,
     shadowCountdownTimer: null,
+    syncTimer: null,
     lastShadowSegIdx: -1,
     studioTab: "script",
     libTab: "bookmarks",
@@ -42,6 +43,7 @@
       streakDays: 0,
       lastStudyDate: "",
       fontIdx: 1,      // 0=sm, 1=md, 2=lg, 3=xl
+      syncOffsetMs: 0, // manual fine-tune offset for BT/TV audio delay
     };
   }
 
@@ -401,7 +403,7 @@
         if (startMs && startMs > 0) {
           seekToMs(startMs, false);
         } else if (detail.segments && detail.segments.length) {
-          updateCaptionDisplay(0);
+          updateCaptionDisplay(-1);
         }
       })
       .catch(function () {
@@ -452,10 +454,22 @@
 
   function updateCaptionDisplay(idx) {
     var segs = (state.currentDetail && state.currentDetail.segments) || [];
+    if (idx < 0) {
+      document.getElementById("caption-en").textContent = "TED Intro…";
+      document.getElementById("caption-ko").textContent = "인트로 재생 후 강연 자막이 자동으로 맞춰집니다.";
+      return;
+    }
     var seg = segs[idx];
     if (!seg) return;
     document.getElementById("caption-en").textContent = seg.en || "";
     document.getElementById("caption-ko").textContent = seg.ko || "";
+  }
+
+  function updateSyncReadout() {
+    var el = document.getElementById("sync-offset-val");
+    if (!el) return;
+    var sec = (state.user.syncOffsetMs || 0) / 1000;
+    el.textContent = (sec > 0 ? "+" : "") + sec.toFixed(1) + "s";
   }
 
   function highlightActiveSegment(idx) {
@@ -1052,19 +1066,21 @@
       document.getElementById("video-loading").classList.add("hidden");
       document.getElementById("video-fallback").classList.remove("hidden");
     });
-    video.addEventListener("play", function () {
-      btnPlay.textContent = "⏸ 일시정지";
-    });
-    video.addEventListener("pause", function () {
-      btnPlay.textContent = "▶ 재생";
-    });
-    video.addEventListener("timeupdate", function () {
+    function stopSyncLoop() {
+      if (state.syncTimer) {
+        clearInterval(state.syncTimer);
+        state.syncTimer = null;
+      }
+    }
+
+    function syncTick() {
       if (!state.currentDetail || state.shadowPaused) return;
-      var ms = video.currentTime * 1000;
+      var rawMs = video.currentTime * 1000;
+      var ms = rawMs - (state.user.syncOffsetMs || 0);
       var segs = state.currentDetail.segments || [];
 
       // A-B Loop
-      if (state.abA !== null && state.abB !== null && ms >= state.abB) {
+      if (state.abA !== null && state.abB !== null && rawMs >= state.abB) {
         video.currentTime = state.abA / 1000;
         return;
       }
@@ -1072,8 +1088,8 @@
       // Single sentence loop
       if (state.loopSegIdx >= 0 && segs[state.loopSegIdx]) {
         var ls = segs[state.loopSegIdx];
-        if (ms >= ls.endMs - 100) {
-          video.currentTime = ls.startMs / 1000;
+        if (ms >= ls.endMs - 80) {
+          video.currentTime = Math.max(0, (ls.startMs + (state.user.syncOffsetMs || 0)) / 1000);
           return;
         }
       }
@@ -1092,8 +1108,43 @@
           return;
         }
         highlightActiveSegment(idx);
+      } else if (state.activeSegIdx !== -1) {
+        state.activeSegIdx = -1;
+        var prev = document.querySelector(".seg-item.active");
+        if (prev) prev.classList.remove("active");
+        updateCaptionDisplay(-1);
       }
+    }
+
+    video.addEventListener("play", function () {
+      btnPlay.textContent = "⏸ 일시정지";
+      stopSyncLoop();
+      state.syncTimer = setInterval(syncTick, 120);
+      syncTick();
     });
+    video.addEventListener("pause", function () {
+      btnPlay.textContent = "▶ 재생";
+      stopSyncLoop();
+    });
+    video.addEventListener("ended", stopSyncLoop);
+    video.addEventListener("timeupdate", syncTick);
+    video.addEventListener("seeked", syncTick);
+
+    updateSyncReadout();
+    document.getElementById("btn-sync-dec").onclick = function () {
+      state.user.syncOffsetMs = Math.max(-5000, (state.user.syncOffsetMs || 0) - 500);
+      saveUserState();
+      updateSyncReadout();
+      syncTick();
+      showToast("자막 싱크 보정: " + document.getElementById("sync-offset-val").textContent);
+    };
+    document.getElementById("btn-sync-inc").onclick = function () {
+      state.user.syncOffsetMs = Math.min(5000, (state.user.syncOffsetMs || 0) + 500);
+      saveUserState();
+      updateSyncReadout();
+      syncTick();
+      showToast("자막 싱크 보정: " + document.getElementById("sync-offset-val").textContent);
+    };
 
     // Transport buttons
     btnPlay.onclick = function () {

@@ -379,6 +379,41 @@ def extract_media_urls(html: str, video_data: Dict[str, Any]) -> Tuple[Optional[
     return mp4_url, hls_url
 
 
+def get_hls_intro_ms(hls_url: Optional[str]) -> int:
+    """Measure exact TED intro bumper duration (ms) from the HLS EN subtitle playlist."""
+    if not hls_url:
+        return 0
+    m3u8 = fetch_html(hls_url, retries=1)
+    if not m3u8:
+        return 0
+    en_uri = None
+    for line in m3u8.splitlines():
+        if 'LANGUAGE="en"' in line and "TYPE=SUBTITLES" in line and 'URI="' in line:
+            uri = line.split('URI="', 1)[1].split('"', 1)[0]
+            en_uri = uri if uri.startswith("http") else "https://hls.ted.com" + uri
+            break
+    if not en_uri:
+        return 0
+    sub = fetch_html(en_uri, retries=1)
+    if not sub:
+        return 0
+    intro_s = 0.0
+    in_intro = True
+    cur_dur = 0.0
+    for line in sub.splitlines():
+        if line.startswith("#EXTINF:"):
+            try:
+                cur_dur = float(line.split(":", 1)[1].split(",", 1)[0])
+            except ValueError:
+                cur_dur = 0.0
+        elif line.startswith("#EXT-X-DISCONTINUITY"):
+            in_intro = False
+        elif line and not line.startswith("#"):
+            if in_intro and "segment=-" in line:
+                intro_s += cur_dur
+    return int(round(intro_s * 1000))
+
+
 def fetch_talk(slug: str) -> Optional[Tuple[Dict[str, Any], Dict[str, Any]]]:
     # 1. Check Korean transcript FIRST (fast filter: skip talks without KO)
     ko_html = fetch_html(f"https://www.ted.com/talks/{slug}/transcript?language=ko")
@@ -424,9 +459,14 @@ def fetch_talk(slug: str) -> Optional[Tuple[Dict[str, Any], Dict[str, Any]]]:
         return None
 
     duration = int(vd.get("duration") or 0)
+    intro_offset_ms = get_hls_intro_ms(hls_url)
     segments = align_bilingual_cues(en_cues, ko_cues, duration)
     if not segments:
         return None
+    if intro_offset_ms > 0:
+        for seg in segments:
+            seg["startMs"] = max(0, int(seg["startMs"]) + intro_offset_ms)
+            seg["endMs"] = max(seg["startMs"] + 100, int(seg["endMs"]) + intro_offset_ms)
 
     title = clean_cue_text(str(vd.get("title") or slug))
     speaker = clean_cue_text(str(vd.get("presenterDisplayName") or "TED Speaker"))
@@ -482,6 +522,7 @@ def fetch_talk(slug: str) -> Optional[Tuple[Dict[str, Any], Dict[str, Any]]]:
         "thumbnail": thumb,
         "mp4Url": mp4_url or "",
         "hlsUrl": hls_url or "",
+        "introOffsetMs": intro_offset_ms,
         "embedUrl": f"https://embed.ted.com/talks/lang/en/{slug}",
         "tedUrl": f"https://www.ted.com/talks/{slug}",
         "hasEn": True,
@@ -500,6 +541,7 @@ def fetch_talk(slug: str) -> Optional[Tuple[Dict[str, Any], Dict[str, Any]]]:
         "publishedAt": published_at,
         "mp4Url": mp4_url or "",
         "hlsUrl": hls_url or "",
+        "introOffsetMs": intro_offset_ms,
         "embedUrl": f"https://embed.ted.com/talks/lang/en/{slug}",
         "tedUrl": f"https://www.ted.com/talks/{slug}",
         "summary": summary,

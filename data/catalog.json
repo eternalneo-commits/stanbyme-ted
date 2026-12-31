@@ -33,7 +33,8 @@
       "segmentCount": 286,
       "vocabCount": 10,
       "level": "중급",
-      "syncedAt": "2026-12-31T03:08:15.539544Z"
+      "syncedAt": "2026-12-31T03:08:15.539544Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "2435",
@@ -65,7 +66,8 @@
       "segmentCount": 234,
       "vocabCount": 10,
       "level": "중급",
-      "syncedAt": "2026-12-31T03:08:23.472788Z"
+      "syncedAt": "2026-12-31T03:08:23.472788Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "2399",
@@ -97,7 +99,8 @@
       "segmentCount": 204,
       "vocabCount": 10,
       "level": "중급",
-      "syncedAt": "2026-12-31T03:08:24.591323Z"
+      "syncedAt": "2026-12-31T03:08:24.591323Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "2034",
@@ -128,7 +131,8 @@
       "segmentCount": 203,
       "vocabCount": 10,
       "level": "중급",
-      "syncedAt": "2026-12-31T03:08:13.313749Z"
+      "syncedAt": "2026-12-31T03:08:13.313749Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "1815",
@@ -160,7 +164,8 @@
       "segmentCount": 262,
       "vocabCount": 10,
       "level": "중급",
-      "syncedAt": "2026-12-31T03:08:18.810292Z"
+      "syncedAt": "2026-12-31T03:08:18.810292Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "1733",
@@ -192,7 +197,8 @@
       "segmentCount": 107,
       "vocabCount": 10,
       "level": "입문",
-      "syncedAt": "2026-12-31T03:08:16.726448Z"
+      "syncedAt": "2026-12-31T03:08:16.726448Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "1569",
@@ -224,7 +230,8 @@
       "segmentCount": 373,
       "vocabCount": 10,
       "level": "심화",
-      "syncedAt": "2026-12-31T03:08:09.808778Z"
+      "syncedAt": "2026-12-31T03:08:09.808778Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "1377",
@@ -256,7 +263,8 @@
       "segmentCount": 374,
       "vocabCount": 10,
       "level": "심화",
-      "syncedAt": "2026-12-31T03:08:20.532477Z"
+      "syncedAt": "2026-12-31T03:08:20.532477Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "1344",
@@ -288,7 +296,8 @@
       "segmentCount": 260,
       "vocabCount": 10,
       "level": "중급",
-      "syncedAt": "2026-12-31T03:08:14.406573Z"
+      "syncedAt": "2026-12-31T03:08:14.406573Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "1246",
@@ -320,7 +329,8 @@
       "segmentCount": 366,
       "vocabCount": 10,
       "level": "심화",
-      "syncedAt": "2026-12-31T03:08:27.066313Z"
+      "syncedAt": "2026-12-31T03:08:27.066313Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "1183",
@@ -349,7 +359,8 @@
       "segmentCount": 58,
       "vocabCount": 10,
       "level": "입문",
-      "syncedAt": "2026-12-31T03:08:21.622385Z"
+      "syncedAt": "2026-12-31T03:08:21.622385Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "1042",
@@ -381,7 +392,8 @@
       "segmentCount": 340,
       "vocabCount": 10,
       "level": "심화",
-      "syncedAt": "2026-12-31T03:08:12.200287Z"
+      "syncedAt": "2026-12-31T03:08:12.200287Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "848",
@@ -413,7 +425,8 @@
       "segmentCount": 342,
       "vocabCount": 10,
       "level": "심화",
-      "syncedAt": "2026-12-31T03:08:11.158178Z"
+      "syncedAt": "2026-12-31T03:08:11.158178Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "652",
@@ -445,7 +458,8 @@
       "segmentCount": 304,
       "vocabCount": 10,
       "level": "심화",
-      "syncedAt": "2026-12-31T03:08:25.726591Z"
+      "syncedAt": "2026-12-31T03:08:25.726591Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "618",
@@ -477,7 +491,8 @@
       "segmentCount": 321,
       "vocabCount": 10,
       "level": "심화",
-      "syncedAt": "2026-12-31T03:08:17.772793Z"
+      "syncedAt": "2026-12-31T03:08:17.772793Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "70",
@@ -509,7 +524,8 @@
       "segmentCount": 52,
       "vocabCount": 10,
       "level": "입문",
-      "syncedAt": "2026-12-31T03:08:22.473061Z"
+      "syncedAt": "2026-12-31T03:08:22.473061Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "97",
@@ -541,7 +557,8 @@
       "segmentCount": 337,
       "vocabCount": 10,
       "level": "심화",
-      "syncedAt": "2026-12-31T03:08:28.169048Z"
+      "syncedAt": "2026-12-31T03:08:28.169048Z",
+      "introOffsetMs": 3504
     },
     {
       "id": "66",
@@ -573,7 +590,8 @@
       "segmentCount": 324,
       "vocabCount": 10,
       "level": "심화",
-      "syncedAt": "2026-12-31T03:08:08.666645Z"
+      "syncedAt": "2026-12-31T03:08:08.666645Z",
+      "introOffsetMs": 3504
     }
   ]
 }
